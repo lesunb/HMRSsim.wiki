@@ -47,3 +47,6 @@ Related Academic Research
 Undergraduate Projects About ECS
 * https://www.researchgate.net/publication/305730566_Analysis_of_entity_encoding_techniques_design_and_implementation_of_a_multithreaded_compile-time_Entity-Component-System_C14_library
 * https://hbz.opus.hbz-nrw.de/opus45-kola/frontdoor/deliver/index/docId/1932/file/thesis-2019-09-16-final.pdf
+
+ECS and Robotics
+* https://ieeexplore.ieee.org/abstract/document/7419017
