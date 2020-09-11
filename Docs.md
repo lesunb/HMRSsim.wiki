@@ -52,3 +52,9 @@ Undergraduate Projects About ECS
 
 ECS and Robotics
 * https://ieeexplore.ieee.org/abstract/document/7419017
+
+Simpy
+* https://www.cs.ucdavis.edu/~matloff/matloff/public_html/156/PLN/DESimIntro.pdf
+
+Discrete Event Simulation
+* https://www.mathworks.com/videos/understanding-discrete-event-simulation-part-1-what-is-discrete-event-simulation--1494873178760.html
