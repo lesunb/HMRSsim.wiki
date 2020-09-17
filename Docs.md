@@ -57,4 +57,6 @@ Simpy
 * https://www.cs.ucdavis.edu/~matloff/matloff/public_html/156/PLN/DESimIntro.pdf
 
 Discrete Event Simulation
-* https://www.mathworks.com/videos/understanding-discrete-event-simulation-part-1-what-is-discrete-event-simulation--1494873178760.html
+* https://research.qut.edu.au/future-farming/wp-content/uploads/sites/3/2018/06/Discrete-Event-Simulations-for-Scalability-Analysis-of-Robotic-In-Field-Logistics-in-Agriculture-%e2%80%94-A-Case-Study.pdf
+* https://odr.chalmers.se/handle/20.500.12380/301224
+* https://www.mathworks.com/videos/understanding-discrete-evehttps://odr.chalmers.se/handle/20.500.12380/301224nt-simulation-part-1-what-is-discrete-event-simulation--1494873178760.html
