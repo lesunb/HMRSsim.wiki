@@ -1,45 +1,43 @@
 # Behavior Driven Development 
-O BDD é um conjunto de práticas da Engenharia de Software que tem como propósito melhorar a qualidade do código e a entrega de um software correto. O BDD baseia-se em técnicas de desenvolvimento ágil e lean que visam a colaboração entre os desenvolvedores e diferentes envolvidos no processo de verificação e validação.
+BDD is a set of practices of Software Engineering that aims to improve the quality of the code and the delivery of correct software. BDD is based on agile and lean development techniques that aim at collaboration between developers and different stakeholders in the verification and validation process. 
 
-O BDD propõe o uso de uma linguagem que é entendível por todos os stakeholders. Desta forma, todos os envolvidos vão utilizar essa linguagem para descrever as funcionalidades do software, que serão descritas em vários arquivos que terminam com o sufixo .feature. Uma das ideias do BDD é utilizar estes arquivos como uma forma de documentação e também para testar os vários comportamentos do software.
+BDD proposes the use of a language that is understandable by all stakeholders. In this way, everyone involved will use this language to describe the software's functionalities, which will be described in several files ending with the suffix `.feature`. One of BDD's ideas is to use these files as a form of documentation and also to test the various behaviors of the software.
 
-As features e os cenários dela descrevem os requisitos do software e serão usadas como casos de teste. Cada arquivo .feature será responsável por descrever um ou mais cenários.
-
-Os cenários são compostos de várias regras e cada regra pode ser mapeada a um método que vai verificar se ela é executada corretamente. 
+The scenarios are composed of several rules and each rule can be mapped to a method that will check if it is executed correctly.
 
 # Gherkin
-Para a criação dos cenários é utilizada linguagens que podem ser entendidas por todos os stakeholders, um exemplo é a linguagem Gherkin.
+For the creation of the scenarios, languages are used that can be understood by all stakeholders, an example is the Gherkin language.
 
-Uma feature, utilizando o Gherkin, pode ser especificada da seguinte forma [(gherkin reference)](https://cucumber.io/docs/gherkin/reference/):
+A feature, using Gherkin, can be specified as follows [(gherkin reference)](https://cucumber.io/docs/gherkin/reference/):
 
-**Feature**: breve descrição da funcionalidade
+**Feature**: brief description of the functionality
 
-**Scenario**: descrição de um cenário específico da funcionalidade.
+**Scenario**: description of a specific feature scenario. 
 
-&nbsp;&nbsp;&nbsp;&nbsp;**Given** uma pre-condição
+&nbsp;&nbsp;&nbsp;&nbsp;**Given** a precondition 
 
-&nbsp;&nbsp;&nbsp;&nbsp;**And** outra pre-condição
+&nbsp;&nbsp;&nbsp;&nbsp;**And** other precondition 
 
-&nbsp;&nbsp;&nbsp;&nbsp;**When** ocorre uma ação
+&nbsp;&nbsp;&nbsp;&nbsp;**When** an action occurs 
 
-&nbsp;&nbsp;&nbsp;&nbsp;**And** outra ação ocorre
+&nbsp;&nbsp;&nbsp;&nbsp;**And** another action takes place 
 
-&nbsp;&nbsp;&nbsp;&nbsp;**Then** é obtido um resultado testável
+&nbsp;&nbsp;&nbsp;&nbsp;**Then** a testable result is obtained
 
 ### Explicação detalhada das keywords
 
 #### Feature
- O propósito da keyword feature é dar uma descrição de alto nível de uma funcionalidade do sistema e agrupar os cenários relacionados a esta feature.
+The purpose of the keyword feature is to give a high-level description of a system's functionality and to group the scenarios related to this feature. 
 #### Scenario
-A keyword Scenario descreve uma regra de negócio da funcionalidade e é composto por várias regras Given/When/Then.
+The Scenario keyword describes a business rule for functionality and consists of several Given/When/Then rules. 
 #### Given 
-Define um estado inicial antes de começar a testar. Nesta etapa podem ser feitas instâncias de objetos, configurações de banco de dados, busca por uma página da web, entre outras configurações necessárias para deixar o sistema em um estado inicial. No caso da simulação, na etapa Given são feitas todas as configurações dos cenários necessárias para executar corretamente a simulação.
+Define an initial state before starting to test. In this step, object instances, database configurations, search for a web page can be made, among other configurations necessary to leave the system in an initial state. In the case of the simulation, in the Given step, all settings of the scenarios necessary to correctly execute the simulation are made. 
 #### When
-Define um evento ou uma ação que será realizada no sistema que está sendo testado. Esta ação pode ser feita por uma pessoa ou por um outro sistema. 
+Defines an event or an action to be performed on the system being tested. This action can be done by a person or by another system. 
 #### Then 
-Descreve o resultado esperado da execução das etapas anteriores. Nesta etapa será realizado o assert para verificar se o output recebido é igual ao output que era esperado.
+Describes the expected result of performing the previous steps. In this step, the assert will be carried out to verify that the received output is equal to the output that was expected.
 #### And
-Serve como um sinônimo para o passo anterior a ele e é utilizado para evitar várias escritas do Given/When/Then.
+It serves as a synonym for the step before it and is used to avoid multiple writing of Given/When/Then. 
 
 # How to create scenarios and tests using the BDD specification language 
 It is possible to create specifications for a robotic mission (scenarios) using a BDD specification language, in which case Gherkin will be used. For this we will use the _pytest-bdd_ library. 
