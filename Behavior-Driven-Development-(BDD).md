@@ -114,3 +114,7 @@ The first step _Given_ instantiates a simulation that uses a `one_room_map.drawi
 The _When_ step will run the simulation.
 
 The _Then_ step will check if the robot is located at position 1,1. 
+
+Remembering that it is also necessary to create the drawio map with the robot and everything that is necessary. 
+
+After creating the scenario and the tests, just run pytest to check if everything is going through. .
