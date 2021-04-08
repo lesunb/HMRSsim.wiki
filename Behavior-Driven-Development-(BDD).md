@@ -109,11 +109,7 @@ def check_the_robot_is_in_position(assertion_helper: AssertionHelper, robot, pos
    assert assertion_helper.is_in_position(robot, (int(pos[0]),int(pos[1])))
 ```
 
-The first step _Given_ instantiates a simulation that uses a `one_room_map.drawio` map present in the **tests/data** folder. The second step Given configures the robot to be in position 1,1.
-
-The _When_ step will run the simulation.
-
-The _Then_ step will check if the robot is located at position 1,1. 
+The first step _Given_ instantiates a simulation that uses a `one_room_map.drawio` map present in the **tests/data** folder. The second step Given configures the robot to be in position 1,1. The _When_ step will run the simulation. The _Then_ step will check if the robot is located at position 1,1. 
 
 Remembering that it is also necessary to create the drawio map with the robot and everything that is necessary. 
 
