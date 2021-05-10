@@ -1,32 +1,44 @@
-## Creating a map
-Maps are defined as [draw.io](https://app.diagrams.net/) diagrams. They are saved as compressed `.xml` files.
+A simulation in HMR Sim has 2 important stages:
+- **Parse stage**. During this stage the simulation config and map are parsed, creating a Simulation instance. Then the systems definitions to be used  are added to the instance, completing the simulation build.
+- **Run stage**. During this stage the simulation instance created is effectively executed.
 
-*note:* You can export the file as *uncompressed* xml to help you debugging when developing features related to building the simulation.
+This page gives details about the **parse stage**. 
 
-### Supported shapes
-For the supported shapes, you can edit color, rotation, position and add labels.
 
-**note:** Can't edit label position
+
+A simulation can be defined using a map, programmatically via the configuration object, or both. Maps are XML files defined with the [JGraph](https://github.com/jgraph) library (usually using [diagrams.net](https://app.diagrams.net/)).
+
+# Creating a map
+Maps are defined using the JGraph library, usually using [diagrams.net](https://app.diagrams.net/) diagrams. They are saved as compressed `.xml` files. Not all shapes are supported (see [Supported shapes](#supported-shapes)), if you want to use a shape that's not supported you can create a model to parse it (see [Builders and Models](#builders-and-models)). 
+
+## Supported shapes
 
 Currently, supported shapes are:
 - From General shapes
     - Rectangles
     - Ellipse
     - Circle
+    - Square
+    - Arrows (connectors)
+
 - From Floorplans
     - Wall (+ vertical)
     - Wall Corner (any variation)
     - Wall U
     - Room
 
-Additionally, you can use the directional connector (General shape) to create `path`and `map-path` objects.
-
-### Shapes vs Objects
+## Shapes vs Objects
 Every shape you draw in the map turns out to be just that: a shape. By default they are immovable in your simulation, like a wall. If your object doesn't need to move or be directly interacted with, you can leave them as that.
 
 To differentiate your shapes, you can add properties to them using the `Edit Data` command in draw.io. With added properties, your shapes become objects and can be moved around, receive commands, etc.
 
 Also, some shapes in the map **don't** turn out to be shapes or objects, but rather **components**. That is the case for those with the `type` property set to `path` or `map-path`, for example.
+
+## Builders and models
+
+> 💡 
+> You can export the map file as *uncompressed* xml to help you debug when developing new models.
+>
 
 ## From map to simulation
 
