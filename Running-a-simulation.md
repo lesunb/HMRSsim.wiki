@@ -1,40 +1,21 @@
-# Loading the Simulation
+A simulation in HMR Sim has 2 important stages:
+- **Parse stage**. During this stage the simulation config and map are parsed, creating a Simulation instance. Then the systems definitions to be used  are added to the instance, completing the simulation build.
+- **Run stage**. During this stage the simulation instance created is effectively executed.
 
-There is some work to be done before running any simulation. First, you need to make sure to have all your necessary components and systems. Then you need the map file, and a `simulation.json` config file. After that, you need to load all these different parts in the simulator before running the simulation.
+This page gives details about the **run stage**. You need to perform the parse stage before this one check the [build a simulation](Building-a-simulation.md) guide.
 
-## Loading components
+Once the simulation as been parsed, you still need to load system definitions to the Simulator instance, that is, include the system instances to the simulator. If the system is an `esper system` this can be achieved using the `Simulator.add_system` method. If the system is a `simpy system`, than you should use the `Simulator.add_des_system` method. The difference between the two is explained on the [systems guide](Systems.md). Some systems also require to be initialized before being added to the simulation. That depends on the system. A list of available systems and how to use them is also included in the [systems guide](Systems.md).
 
-Components are defined as classes. They should all live on the `/simulator/components/` directory. When the simulation objects are being created from the map, the [`dynamic_importer.py`](https://github.com/gabrielsr/HMRSsim/blob/master/simulator/dynamic_importer.py) will dynamically make all `.py` files available as components for the simulation.    
-It suffices to create a Python file in the `simulator/components/` folder following guideline 1 bellow to define and have a usable component.
+After loading the systems in your simulator instance, simply execute the method `Simulator.run` to start the simulator. The end and clean-up of the simulation is part of the Simulator configuration.
 
-> ℹ️ Components guidelines
->
-> 1. All components must export a `class` with the same name as the component file.
-> 2. To use a component on a simulation, add an attribute to your object with the key `component_<componentName>` and as a value, an array of arguments > to the component's constructor. This array needs to be JSON parsable (e.g. follow [JSON syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON#Full_JSON_syntax)).
-> 3. The Position and Collision components are inferred from the object's shape and position on the map.
-> 4. To remove the Collision component of an object (making it not collidable), add a property `collidable` to is, with value `False`.
+# Ending simulations
 
-## Loading Maps
+There are 2 ways of ending a simulation:
+1. By using the `duration` option on the simulation configuration. In this case the simulation will run for `duration` simulation seconds (not wall clock seconds!)
+2. By executing a special `EXIT_EVENT` that finishes the simulation. This event can be accessed at `Simulator.EXIT_EVENT` or by any system at `kwargs['_KILL_SWITCH']`. To trigger this event call its `succeed` method.
 
-To load a simulation map, simply instantiate a new `Simulator` class, passing the path to the `simulation.json` file to the constructor. That will create the simulation from the designated map. At this point, the simulation is NOT yet ready to run, because we need to load the systems.
+Notice that the simulation clock and the wall clock will likely not be synchronized. That means you can decide what a simulation second represents in relation to the wall clock second.
 
-## Loading systems
+# Clean-up 
 
-Components by themselves don't do much. So you need to load systems into the simulator to make things interesting. To do that, we defined the systems that will be used in our simulator on the `run.py` file, and then add them to the simulator using the `simulator.add_system` and `simulator.add_DES_system` methods. The `add_system` method is to be used with `esper` systems (e.g. systems that run on every clock tick), for example the Movement and Collision systems. The `add_DES_system` method is to be used with DES systems (or simpy systems), and they don't run on every clock tock, but typically handle events.    
-Note also that some systems, for example the `Script system`, might require extra steps to be initialized. Be as it may, **always use the system's process function** as the argument for `add_system` and `add_DES_system`.
-
-## Loading Seers
-
-Seer is the plugin-based system to extract information from the simulation. In reality they work as part of a DES system, the Seer system. To define Seers, you only need a function that accepts a single argument, a `message`, which is a JSON object with a partial snapshot of the simulation (specifically, it's a delta from the previous snapshot of the simulation). Except for the very first message, which contains information about the simulation map.
-
-To load Seers you initiate the Seer system, like in the example below.
-
-```python
-process_function = Seer.init([my_seer_consumer], 0.5) # 0.5 is the time between consecutive messages
-simulator.add_DES_system(process_function)
-```
-
-And that's it. Now you're simulation is ready to run!    
-The method that runs a simulation is `simulator.run()`
-
-
+You can pass a clean-up function when creating the Simulator instance. This function must have no arguments and return `None`. It will be the last thing executed by the simulator. You may use it to close open file descriptors, close waiting threads, etc.
