@@ -67,3 +67,9 @@ def process(kwargs: SystemArgs):
 * **_KILL_SWITCH**: the event that ends the simulation when triggered
 * **EVENT_STORE**: The event store, for communication between systems
 * **WINDOW_OPTIONS**: width and height of the simulation, and the default line width.
+
+# Available systems
+
+Some essential systems are available, with their components as part of the simulation core. These are completely optional as you can implement your own systems and components. You can also create only new systems that reuse the provided components as well.
+
+* [Movement and Collision](systems/movement-and-collision.md) - 2D movement and collision checks.
