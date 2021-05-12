@@ -1,10 +1,10 @@
-* [Home](./Home.md)
+* [Home](./Home)
 * Docs
-  * [Building a Simulation](./Building-a-simulation.md)
-  * [Running a Simulation](./Running-a-simulation.md)
-  * [Testing simulations](./Behavior-Driven-Development-(BDD).md)
-  * [Systems](./Systems.md)
+  * [Building a Simulation](./Building-a-simulation)
+  * [Running a Simulation](./Running-a-simulation)
+  * [Testing simulations](./Behavior-Driven-Development-(BDD))
+  * [Systems](./Systems)
 * Systems
-  * [Movement and Collision](./movement-and-collision.md)
-  * [Navigation](./navigation.md)
-  * [Control](./scripting.md)
+  * [Movement and Collision](./systems/movement-and-collision)
+  * [Navigation](./systems/navigation)
+  * [Control](./systems/scripting)

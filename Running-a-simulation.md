@@ -2,9 +2,9 @@ A simulation in HMR Sim has 2 important stages:
 - **Parse stage**. During this stage the simulation config and map are parsed, creating a Simulation instance. Then the systems definitions to be used  are added to the instance, completing the simulation build.
 - **Run stage**. During this stage the simulation instance created is effectively executed.
 
-This page gives details about the **run stage**. You need to perform the parse stage before this one check the [build a simulation](./Building-a-simulation.md) guide.
+This page gives details about the **run stage**. You need to perform the parse stage before this one check the [build a simulation](./Building-a-simulation) guide.
 
-Once the simulation as been parsed, you still need to load system definitions to the Simulator instance, that is, include the system instances to the simulator. If the system is an `esper system` this can be achieved using the `Simulator.add_system` method. If the system is a `simpy system`, than you should use the `Simulator.add_des_system` method. The difference between the two is explained on the [systems guide](./Systems.md). Some systems also require to be initialized before being added to the simulation. That depends on the system. A list of available systems and how to use them is also included in the [systems guide](./Systems.md).
+Once the simulation as been parsed, you still need to load system definitions to the Simulator instance, that is, include the system instances to the simulator. If the system is an `esper system` this can be achieved using the `Simulator.add_system` method. If the system is a `simpy system`, than you should use the `Simulator.add_des_system` method. The difference between the two is explained on the [systems guide](./Systems). Some systems also require to be initialized before being added to the simulation. That depends on the system. A list of available systems and how to use them is also included in the [systems guide](./Systems).
 
 After loading the systems in your simulator instance, simply execute the method `Simulator.run` to start the simulator. The end and clean-up of the simulation is part of the Simulator configuration.
 
