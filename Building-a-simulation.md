@@ -23,7 +23,7 @@ project_root
 
 The simulation configuration is simply a Python `dict` (see `Config` at [typehints](https://github.com/lesunb/HMRSsim/blob/master/simulator/typehints/dict_types.py)), or a string to a `json` file with the config options. Below are the most important configuration values and their description.
 
-> 💡
+> 💡    
 > A config option followed by '?' (e.g. `map?:`) indicates it is optional.
 > 
 
@@ -90,7 +90,7 @@ The maps used in simulations represent objects within `mxCell`. Different shapes
 * A function `from_mxCell`, which receives the `mxCell` and returns a list of components;
 * A constant `MODEL` with the name of the shape that this model translates (e.g. `mxgraph.floorplan.wall`).
 
-> 💡 
+> 💡     
 > You can export the map file as *uncompressed* xml to help you debug when developing new models.
 >
 

@@ -14,7 +14,7 @@ Movement system init function has the following signature: `__init__(self, minx,
 
 The Collision system will only test entities that can move (e.g. have all 3 listed components) against any other entity with a Collidable component. Only entities in the same or adjacent sectors are tested. 
 
-> 💡
+> 💡    
 > The sector_size should be slightly bigger than the largest entity in the simulation to avoid bugs. 
 >
 

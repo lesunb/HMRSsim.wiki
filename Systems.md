@@ -13,7 +13,7 @@ The central concept of HMR Sim is that systems are built to use a set of compone
 
 Esper systems are those that are stored within the esper `World`. They are defined as classes that extend `esper.Processor` class. Every esper system must implement 2 functions: `__ init__` and `process`. The process function receives two arguments, `self` (the World instance) and `kwargs` passed by the Simulator (detailed [here](#kwargs)).
 
-> ❗
+> ❗     
 > To use esper systems you **must** define the FPS config option
 > 
 
@@ -72,4 +72,6 @@ def process(kwargs: SystemArgs):
 
 Some essential systems are available, with their components as part of the simulation core. These are completely optional as you can implement your own systems and components. You can also create only new systems that reuse the provided components as well.
 
-* [Movement and Collision](systems/movement-and-collision.md) - 2D movement and collision checks.
+* [Movement and Collision](movement-and-collision.md) - 2D movement and collision checks.
+* [Navigation](navigation.md) - Provides navigation capabilities to entities
+* [Script](scripting.md) (or Control) - Provides automated control to entities
