@@ -72,6 +72,7 @@ def process(kwargs: SystemArgs):
 
 Some essential systems are available, with their components as part of the simulation core. These are completely optional as you can implement your own systems and components. You can also create only new systems that reuse the provided components as well.
 
-* [Movement and Collision](./movement-and-collision) - 2D movement and collision checks.
-* [Navigation](./navigation) - Provides navigation capabilities to entities
-* [Script](./scripting) (or Control) - Provides automated control to entities
+* [Movement and Collision](./Movement-and-Collision) - 2D movement and collision checks.
+* [Navigation](./Navigation) - Provides navigation capabilities to entities
+* [Script](./Scripting) (or Control) - Provides automated control to entities
+* [Seer](./Seer) - Provides visualization for the simulation
