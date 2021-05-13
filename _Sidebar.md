@@ -5,6 +5,6 @@
   * [Testing simulations](./Behavior-Driven-Development-(BDD))
   * [Systems](./Systems)
 * Systems
-  * [Movement and Collision](./systems/movement-and-collision)
-  * [Navigation](./systems/navigation)
-  * [Control](./systems/scripting)
+  * [Movement and Collision](./movement-and-collision)
+  * [Navigation](./navigation)
+  * [Control](./scripting)

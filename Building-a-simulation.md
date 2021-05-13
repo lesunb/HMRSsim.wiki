@@ -2,7 +2,7 @@ A simulation in HMR Sim has 2 important stages:
 - **Parse stage**. During this stage the simulation config and map are parsed, creating a Simulation instance. Then the systems definitions to be used  are added to the instance, completing the simulation build.
 - **Run stage**. During this stage the simulation instance created is effectively executed.
 
-This page gives details about the **parse stage** (to learn more about running the simulation visit [Running a simulation](Running-a-simulation.md)). Note in the image below that the parse stage requires mainly 4 inputs: the configuration object, and definitions for models, components and systems. The result of this stage is a `Simulator` instance, which is a Python class like any other.
+This page gives details about the **parse stage** (to learn more about running the simulation visit [Running a simulation](Running-a-simulation)). Note in the image below that the parse stage requires mainly 4 inputs: the configuration object, and definitions for models, components and systems. The result of this stage is a `Simulator` instance, which is a Python class like any other.
 
 A simulation can be defined using a map, programmatically via the configuration object, or both. Maps are XML files defined with the [JGraph](https://github.com/jgraph) library (usually using [diagrams.net](https://app.diagrams.net/)). Check the [examples](https://github.com/lesunb/HMRSsim/tree/master/examples) directory for some simulation examples.
 
@@ -18,7 +18,7 @@ project_root
 |- builders/
 ```
 
- It's also suggested to have a `systems/` folder, but systems definitions must be added to the simulator instance after parsing the simulation. To add systems the methods `Simulator.add_system` and `Simulator.add_des_system` should be used, depending on the system to be added (see [systems](Systems.md) for details).
+ It's also suggested to have a `systems/` folder, but systems definitions must be added to the simulator instance after parsing the simulation. To add systems the methods `Simulator.add_system` and `Simulator.add_des_system` should be used, depending on the system to be added (see [systems](Systems) for details).
 # Simulation Configuration
 
 The simulation configuration is simply a Python `dict` (see `Config` at [typehints](https://github.com/lesunb/HMRSsim/blob/master/simulator/typehints/dict_types.py)), or a string to a `json` file with the config options. Below are the most important configuration values and their description.
